@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ── Profile Upload Button in Navbar ── */
+        .nav-upload-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 18px;
+            background: #e50914;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-upload-btn:hover {
+            background: #f40612;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(229, 9, 20, 0.45);
+        }
+        .nav-upload-btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+        #nav-upload-status {
+            font-size: 0.78rem;
+            font-family: 'Inter', sans-serif;
+            color: #e5e5e5;
+            margin-left: 6px;
+            white-space: nowrap;
+            transition: opacity 0.3s;
+        }
+        /* hide status on small screens */
+        @media (max-width: 768px) {
+            #nav-upload-status { display: none; }
+            .nav-upload-btn span { display: none; }
+            .nav-upload-btn { padding: 7px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+            <div class="shape shape-6"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Sahil.io</div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <!-- Hidden file input -->
+            <input type="file" id="profile-file-input" accept="image/*" style="display:none">
+
+            <!-- Upload button sits right in the navbar -->
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                <button class="nav-upload-btn" onclick="document.getElementById('profile-file-input').click()" title="Change profile photo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8
+                                 a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                        <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                    <span>Change Photo</span>
+                </button>
+                <span id="nav-upload-status"></span>
+            </div>
+
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Hi, I'm <span class="highlight">Sahil Gohane</span></h1>
+                    <p class="hero-subtitle">Goal to become Data Scientist With ML</p>
+                    <p class="hero-description">I am playing with data and creating web designs</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">View My Work</a>
+                        <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-container">
+                        <img src="sahil.webp" alt="Sahil Gohane" class="profile-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Hello! I'm a passionate web developer with a keen eye for design and a love for creating seamless user experiences. With expertise in modern web technologies, I bring ideas to life through clean, efficient code.</p>
+                    <p>I specialize in building responsive websites and web applications that not only look great but also perform exceptionally well. My goal is to help businesses and individuals establish a strong online presence.</p>
+                    <div class="resume-buttons">
+                        <a href="resume.pdf" class="btn btn-resume btn-download" download>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download Resume
+                        </a>
+                        <a href="resume.pdf" class="btn btn-resume btn-view" target="_blank">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            View Resume
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section id="gallery" class="image-gallery">
+        <div class="container">
+            <h2 class="section-title">Visual Gallery</h2>
+            <div class="gallery-content">
+                <div class="gallery-main">
+                    <div class="gallery-item active" data-index="0">
+                        <img src="https://img.freepik.com/premium-photo/vibrant-digital-illustration-featuring-charming-stylized-anime-girl_918839-25131.jpg" alt="Project 1" class="gallery-image">
+                        <div class="gallery-overlay"><h3>Project One</h3><p>Creative Web Solutions</p></div>
+                    </div>
+                    <div class="gallery-item" data-index="1">
+                        <img src="https://i.pinimg.com/736x/f3/1e/ba/f31ebae700147abed36a56ec190c4ff1.jpg" alt="Project 2" class="gallery-image">
+                        <div class="gallery-overlay"><h3>Project Two</h3><p>Data Visualization</p></div>
+                    </div>
+                    <div class="gallery-item" data-index="2">
+                        <img src="https://thumbs.dreamstime.com/b/colorful-anime-illustration-surprised-girl-short-blond-hair-wearing-pink-heart-shaped-glasses-dark-background-353999144.jpg" alt="Project 3" class="gallery-image">
+                        <div class="gallery-overlay"><h3>Project Three</h3><p>Mobile Experience</p></div>
+                    </div>
+                </div>
+                <div class="gallery-thumbnails">
+                    <div class="thumbnail active" data-index="0">
+                        <img src="https://img.freepik.com/premium-photo/vibrant-digital-illustration-featuring-charming-stylized-anime-girl_918839-25131.jpg" alt="Thumbnail 1">
+                    </div>
+                    <div class="thumbnail" data-index="1">
+                        <img src="https://i.pinimg.com/736x/f3/1e/ba/f31ebae700147abed36a56ec190c4ff1.jpg" alt="Thumbnail 2">
+                    </div>
+                    <div class="thumbnail" data-index="2">
+                        <img src="https://thumbs.dreamstime.com/b/colorful-anime-illustration-surprised-girl-short-blond-hair-wearing-pink-heart-shaped-glasses-dark-background-353999144.jpg" alt="Thumbnail 3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">💻</div>
+                    <h3>Frontend Development</h3>
+                    <p>HTML, CSS, JavaScript</p>
+                    <div class="skill-bar"><div class="skill-progress" data-progress="90"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>UI/UX Design</h3>
+                    <p>Figma, Adobe XD, Responsive Design</p>
+                    <div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">⚙️</div>
+                    <h3>Data Science</h3>
+                    <p>Python Programming, Database Management</p>
+                    <div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🚀</div>
+                    <h3>Tools & Technologies</h3>
+                    <p>Git, VS Code, Chrome DevTools</p>
+                    <div class="skill-bar"><div class="skill-progress" data-progress="88"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image"><div class="project-placeholder">Project 1</div></div>
+                    <div class="project-info">
+                        <h3>E-Commerce Website</h3>
+                        <p>A fully functional online store with shopping cart and payment integration.</p>
+                        <div class="project-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image"><div class="project-placeholder">Project 2</div></div>
+                    <div class="project-info">
+                        <h3>Portfolio Dashboard</h3>
+                        <p>An interactive dashboard for tracking personal projects and analytics.</p>
+                        <div class="project-tags"><span class="tag">Vue.js</span><span class="tag">Chart.js</span><span class="tag">API</span></div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image"><div class="project-placeholder">Project 3</div></div>
+                    <div class="project-info">
+                        <h3>AI Nexus</h3>
+                        <p>Best ai response generator with advanced natural language processing capabilities.</p>
+                        <div class="project-tags"><span class="tag">JavaScript</span><span class="tag">API</span><span class="tag">CSS3</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Let's work together!</h3>
+                    <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+                    <div class="contact-details">
+                        <div class="contact-item"><span class="contact-icon">📧</span><span>gohanesahil9@jdcoem.ac.in</span></div>
+                        <div class="contact-item"><span class="contact-icon">📱</span><span>8975372258</span></div>
+                        <div class="contact-item"><span class="contact-icon">📍</span><span>Chandrapur, Maharastra</span></div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group"><input type="text" placeholder="Your Name" required></div>
+                    <div class="form-group"><input type="email" placeholder="Your Email" required></div>
+                    <div class="form-group"><textarea placeholder="Your Message" rows="5" required></textarea></div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Sahil Gohane. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/sahil-gohane-0742b0329/" class="social-link">LinkedIn</a>
+                <a href="#" class="social-link">GitHub</a>
+                <a href="https://www.instagram.com/sahiiil__g?igsh=MTFsY2d2cnI2NWp5Ng==" class="social-link">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Profile photo upload via backend -->
+    <script>
+        const PROFILE_API = 'http://localhost:5000';
+
+        // On load: fetch saved photo from backend
+        async function loadProfileImage() {
+            try {
+                const res = await fetch(`${PROFILE_API}/`);
+                const data = await res.json();
+                if (data.profile_image_set && data.profile_url) {
+                    document.querySelector('.profile-image').src =
+                        `${PROFILE_API}${data.profile_url}?t=${Date.now()}`;
+                }
+            } catch (_) {
+                // Backend offline — use local sahil.webp silently
+            }
+        }
+
+        // File input change → upload → update hero image
+        document.getElementById('profile-file-input').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const status = document.getElementById('nav-upload-status');
+            status.textContent = '⏳ Uploading...';
+
+            // Instant local preview
+            const reader = new FileReader();
+            reader.onload = ev => {
+                document.querySelector('.profile-image').src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+
+            // Send to Flask backend
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const res = await fetch(`${PROFILE_API}/upload-profile`, {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+
+                document.querySelector('.profile-image').src =
+                    `${PROFILE_API}${data.url}?t=${Date.now()}`;
+
+                status.textContent = '✅ Updated!';
+            } catch (err) {
+                status.textContent = `❌ ${err.message}`;
+            }
+
+            setTimeout(() => status.textContent = '', 3000);
+            e.target.value = '';
+        });
+
+        loadProfileImage();
+    </script>
+</body>
+</html>
